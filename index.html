@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Saleh Mahbub Saleh - Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -153,19 +153,32 @@
     nav { padding: 1rem 1.5rem; }
     .nav-links { display: none; }
   }
+  .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+  .lang-toggle {
+    font-family: var(--font-mono); font-size: 11px; color: var(--accent);
+    background: transparent; border: 1px solid rgba(48,220,160,0.4); border-radius: 4px;
+    padding: 6px 14px; cursor: pointer; letter-spacing: 1px; transition: all 0.2s; white-space: nowrap;
+  }
+  .lang-toggle:hover { background: rgba(48,220,160,0.07); }
+  body.rtl { font-family: 'Cairo', 'Inter', sans-serif; }
+  body.rtl .hero-tag, body.rtl .timeline-date, body.rtl .lang-toggle { font-family: 'Cairo', sans-serif; letter-spacing: 0; }
+  body.rtl .nav-links a { letter-spacing: 0; }
 </style>
 </head>
 <body>
 <nav>
   <div class="nav-logo">SMS.DEV</div>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#certs">Certifications</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certs">Certifications</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button id="langToggle" class="lang-toggle" type="button">العربية</button>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -441,6 +454,187 @@ const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if(e.isIntersecting) e.target.style.width = e.target.dataset.w + '%'; });
 }, {threshold: 0.3});
 bars.forEach(b => obs.observe(b));
+</script>
+<script>
+const I18N = {
+en: {
+  nav: ["About","Skills","Projects","Certifications","Experience","Contact"],
+  heroTag: "Data Analytics · Business Intelligence · AI Enthusiast",
+  heroNameLine1: "SALEH MAHBUB",
+  heroNameLine2: "SALEH",
+  heroSubtitleHTML: '<strong>Junior Data Analyst</strong> · Power BI · SQL · Python',
+  heroDesc: "Aspiring Data Analyst on a self-directed learning journey since 2023 across Data Analytics, Data Science, Machine Learning, and Generative AI — skilled in Power BI, SQL, Python, data visualization, and KPI reporting through professional certifications and hands-on projects. I bring 20+ years of professional experience at Naseej for Technology Company as an Executive Secretary, supporting executive leadership, business reporting, HR operations, Internal Audit (ISO), and cross-functional teams across multiple departments. I'm now seeking to contribute as a Junior Data Analyst, BI Developer, or Junior Data Scientist — transforming data into actionable insights that support data-driven decision-making.",
+  btnSkills: "View My Skills",
+  btnContact: "Get In Touch",
+  statLabels: ["Years Experience","Certifications","Core Technologies","Projects"],
+  badge: "Open to Opportunities",
+  skillsTitle: "Technical Skills",
+  proficiency: "Proficiency",
+  skillNames: ["Python","Power BI","SQL","Machine Learning","Advanced Excel","Generative AI"],
+  skillDescs: [
+    "Data manipulation and analysis using core libraries, building analytical and predictive models.",
+    "Building interactive dashboards and advanced data visualizations using DAX for complex calculations.",
+    "Writing advanced queries, extracting data, and managing relational databases efficiently.",
+    "Building and training predictive models and developing advanced analytical algorithms to solve business problems.",
+    "Advanced statistical analysis, Pivot Tables, and process automation with Power Query.",
+    "Using generative AI tools in data analysis and building intelligent AI-powered solutions."
+  ],
+  projectsTitle: "Selected Projects",
+  projectNames: ["Sales Analytics Dashboard","Business Analytics with SQL","Python Data Analysis Project","Machine Learning Prediction Project"],
+  projectDescs: [
+    "Developed interactive Power BI dashboards and KPIs; built data models and DAX measures for business reporting.",
+    "Analyzed business datasets using advanced SQL queries, delivering insights through aggregations, joins, and reporting.",
+    "Performed data cleaning, EDA, and visualization; generated business insights using Pandas and Matplotlib.",
+    "Built predictive models using Scikit-Learn; evaluated model performance and feature importance."
+  ],
+  projectsFooterHTML: 'Explore the full code and notebooks on <a href="https://github.com/Salehmsa" style="color:var(--accent);">GitHub — github.com/Salehmsa</a>',
+  certsTitle: "Certifications & Diplomas",
+  certNames: ["Data Analyst Professional Certificate","Data Science Professional Certificate","Power BI Professional Training","Python for Data Analysis","Machine Learning Training","Data Analytics Courses","PMI-PMP","PMI-ACP"],
+  certIssuers: ["IBM","IBM","Udemy","Udemy","Udemy","DataCamp","Project Management Institute","Project Management Institute"],
+  expTitle: "Career Journey",
+  timelineDates: ["PRESENT","20+ YEARS","ACADEMIC"],
+  timelineRoles: ["AI & Data Science Enthusiast","Executive Secretary — CEO Support, HR & Internal Audit (ISO)","Online Short Diploma in Business Administration"],
+  timelineCompanies: ["Self-Development & Applied Projects","Naseej for Technology Company","Academic Institution"],
+  timelineDescs: [
+    "Self-directed learning journey since 2023 in Data Analytics, Data Science, Machine Learning, and Generative AI — through internationally recognized certifications from IBM, Udemy, and DataCamp, plus hands-on applied projects.",
+    "Provide direct support to executive leadership, business reporting, and documentation management. Support HR operations and Internal Audit (ISO) processes, with cross-functional coordination across multiple departments. Utilize Microsoft Office and AI productivity tools to improve efficiency, accuracy, and workflow effectiveness.",
+    "Established a solid academic foundation in business administration and operations management, enabling the integration of operational experience with data-driven technical skills."
+  ],
+  contactTitle: "Get In Touch",
+  contactHeadHTML: 'Have a project<br><span>worth exploring?</span>',
+  contactSub: "I'm always open to new opportunities in Data Analysis and Artificial Intelligence — whether it's a project, collaboration, or simply a conversation about data. Don't hesitate to reach out!",
+  sendMsg: "Send a Message ↗",
+  linkNames: ["LinkedIn","GitHub","Email","Mobile","Location"],
+  linkSubs: ["linkedin.com/in/saleh-mahbub-aa717b159","github.com/Salehmsa","salehmahbub8@gmail.com","+966 50 646 7621","Riyadh, Saudi Arabia"],
+  footer: "Saleh Mahbub Saleh · Junior Data Analyst · 2026",
+  toggleLabel: "العربية"
+},
+ar: {
+  nav: ["نبذة عني","المهارات","المشاريع","الشهادات","الخبرة","تواصل"],
+  heroTag: "تحليل البيانات · ذكاء الأعمال · شغوف بالذكاء الاصطناعي",
+  heroNameLine1: "صالح محبوب",
+  heroNameLine2: "صالح",
+  heroSubtitleHTML: '<strong>محلل بيانات مبتدئ</strong> · Power BI · SQL · Python',
+  heroDesc: "محلل بيانات طموح في رحلة تعلّم ذاتي منذ 2023 في تحليل البيانات وعلم البيانات والتعلم الآلي والذكاء الاصطناعي التوليدي — أمتلك مهارات في Power BI وSQL وPython وتصور البيانات وإعداد تقارير مؤشرات الأداء من خلال شهادات احترافية ومشاريع تطبيقية. أحمل خبرة مهنية تفوق 20 عامًا في شركة Naseej for Technology Company كسكرتير تنفيذي، قدّمت خلالها الدعم للإدارة التنفيذية والتقارير الإدارية وعمليات الموارد البشرية والتدقيق الداخلي (ISO) والتنسيق مع فرق متعددة عبر الإدارات. أسعى حاليًا للمساهمة كمحلل بيانات مبتدئ أو مطوّر BI أو عالم بيانات مبتدئ من خلال تحويل البيانات إلى رؤى قابلة للتنفيذ تدعم اتخاذ القرار المبني على البيانات.",
+  btnSkills: "استعرض مهاراتي",
+  btnContact: "تواصل معي",
+  statLabels: ["سنوات الخبرة","شهادة احترافية","تقنية أساسية","مشروع منجز"],
+  badge: "متاح لفرص عمل جديدة",
+  skillsTitle: "المهارات التقنية",
+  proficiency: "مستوى الإتقان",
+  skillNames: ["Python","Power BI","SQL","Machine Learning","Advanced Excel","Generative AI"],
+  skillDescs: [
+    "معالجة وتحليل البيانات باستخدام المكتبات الأساسية، وبناء نماذج تحليلية وتنبؤية.",
+    "بناء لوحات معلومات تفاعلية وتصورات بيانات متقدمة باستخدام DAX لإجراء حسابات معقدة.",
+    "كتابة استعلامات متقدمة، واستخراج البيانات، وإدارة قواعد البيانات العلائقية بكفاءة.",
+    "بناء وتدريب نماذج تنبؤية وتطوير خوارزميات تحليلية متقدمة لحل مشكلات الأعمال.",
+    "تحليل إحصائي متقدم، وجداول محورية، وأتمتة العمليات باستخدام Power Query.",
+    "استخدام أدوات الذكاء الاصطناعي التوليدي في تحليل البيانات وبناء حلول ذكية."
+  ],
+  projectsTitle: "أبرز المشاريع",
+  projectNames: ["لوحة تحليلات المبيعات","تحليلات الأعمال باستخدام SQL","مشروع تحليل بيانات بلغة Python","مشروع تنبؤي بالتعلم الآلي"],
+  projectDescs: [
+    "تطوير لوحات معلومات تفاعلية بواسطة Power BI ومؤشرات أداء رئيسية؛ وبناء نماذج بيانات ومقاييس DAX لتقارير الأعمال.",
+    "تحليل بيانات الأعمال باستخدام استعلامات SQL متقدمة، واستخراج رؤى من خلال التجميعات والربط بين الجداول والتقارير.",
+    "تنفيذ عمليات تنظيف البيانات والتحليل الاستكشافي والتصور البصري؛ واستخراج رؤى أعمال باستخدام Pandas وMatplotlib.",
+    "بناء نماذج تنبؤية باستخدام Scikit-Learn؛ وتقييم أداء النموذج وأهمية الخصائص."
+  ],
+  projectsFooterHTML: 'استعرض الكود الكامل والـ notebooks على <a href="https://github.com/Salehmsa" style="color:var(--accent);">GitHub — github.com/Salehmsa</a>',
+  certsTitle: "الشهادات والدبلومات",
+  certNames: ["شهادة محترف تحليل البيانات","شهادة محترف علم البيانات","تدريب احترافي في Power BI","بايثون لتحليل البيانات","تدريب في التعلم الآلي","دورات تحليل البيانات","PMI-PMP","PMI-ACP"],
+  certIssuers: ["IBM","IBM","Udemy","Udemy","Udemy","DataCamp","معهد إدارة المشاريع (PMI)","معهد إدارة المشاريع (PMI)"],
+  expTitle: "المسيرة المهنية",
+  timelineDates: ["حاليًا","+20 سنة","أكاديمي"],
+  timelineRoles: ["شغوف بالذكاء الاصطناعي وعلم البيانات","سكرتير تنفيذي — دعم الرئيس التنفيذي، الموارد البشرية والتدقيق الداخلي (ISO)","دبلوم قصير عن بُعد في إدارة الأعمال"],
+  timelineCompanies: ["تطوير ذاتي ومشاريع تطبيقية","Naseej for Technology Company","مؤسسة أكاديمية"],
+  timelineDescs: [
+    "رحلة تعلّم ذاتي منذ 2023 في تحليل البيانات وعلم البيانات والتعلم الآلي والذكاء الاصطناعي التوليدي — من خلال شهادات احترافية معتمدة عالميًا من IBM وUdemy وDataCamp، إضافة إلى مشاريع تطبيقية عملية.",
+    "تقديم الدعم المباشر للإدارة التنفيذية، والتقارير الإدارية، وإدارة الوثائق. دعم عمليات الموارد البشرية وإجراءات التدقيق الداخلي (ISO)، مع التنسيق بين فرق متعددة عبر إدارات الشركة. استخدام أدوات Microsoft Office وأدوات الذكاء الاصطناعي لتحسين الكفاءة والدقة وفعالية سير العمل.",
+    "بناء أساس أكاديمي متين في إدارة الأعمال وإدارة العمليات، بما يتيح الدمج بين الخبرة العملية والمهارات التقنية المبنية على البيانات."
+  ],
+  contactTitle: "تواصل معي",
+  contactHeadHTML: 'لديك مشروع<br><span>يستحق النقاش؟</span>',
+  contactSub: "أنا دائمًا منفتح على فرص جديدة في تحليل البيانات والذكاء الاصطناعي — سواء كان مشروعًا أو تعاونًا أو مجرد حديث عن البيانات. لا تتردد في التواصل!",
+  sendMsg: "أرسل رسالة ↗",
+  linkNames: ["LinkedIn","GitHub","البريد الإلكتروني","الجوال","الموقع"],
+  linkSubs: ["linkedin.com/in/saleh-mahbub-aa717b159","github.com/Salehmsa","salehmahbub8@gmail.com","+966 50 646 7621","الرياض، المملكة العربية السعودية"],
+  footer: "صالح محبوب صالح · محلل بيانات مبتدئ · 2026",
+  toggleLabel: "English"
+}
+};
+
+function applyLang(lang) {
+  const t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.body.classList.toggle('rtl', lang === 'ar');
+
+  document.querySelectorAll('.nav-links a').forEach((el,i) => el.textContent = t.nav[i]);
+
+  document.querySelector('.hero-tag').textContent = t.heroTag;
+  document.querySelector('.hero-name').innerHTML = t.heroNameLine1 + '<br><span>' + t.heroNameLine2 + '</span>';
+  document.querySelector('.hero-subtitle').innerHTML = t.heroSubtitleHTML;
+  document.querySelector('.hero-desc').textContent = t.heroDesc;
+  const heroBtns = document.querySelectorAll('.hero-btns a');
+  heroBtns[0].textContent = t.btnSkills;
+  heroBtns[1].textContent = t.btnContact;
+  document.querySelectorAll('.hero-stats .stat-label').forEach((el,i) => el.textContent = t.statLabels[i]);
+  document.querySelector('.hero-badge span').textContent = t.badge;
+
+  document.querySelector('#skills .sec-title').textContent = t.skillsTitle;
+  document.querySelectorAll('#skills .skill-card').forEach((card, i) => {
+    card.querySelector('.skill-name').textContent = t.skillNames[i];
+    card.querySelector('.skill-desc').textContent = t.skillDescs[i];
+  });
+  document.querySelectorAll('#skills .skill-bar-label span:first-child').forEach(el => el.textContent = t.proficiency);
+
+  document.querySelector('#projects .sec-title').textContent = t.projectsTitle;
+  document.querySelectorAll('#projects .skill-card').forEach((card, i) => {
+    card.querySelector('.skill-name').textContent = t.projectNames[i];
+    card.querySelector('.skill-desc').textContent = t.projectDescs[i];
+  });
+  const projFooter = document.querySelector('#projects p');
+  if (projFooter) projFooter.innerHTML = t.projectsFooterHTML;
+
+  document.querySelector('#certs .sec-title').textContent = t.certsTitle;
+  document.querySelectorAll('#certs .cert-card').forEach((card, i) => {
+    card.querySelector('.cert-name').textContent = t.certNames[i];
+    card.querySelector('.cert-issuer').textContent = t.certIssuers[i];
+  });
+
+  document.querySelector('#experience .sec-title').textContent = t.expTitle;
+  document.querySelectorAll('#experience .timeline-item').forEach((item, i) => {
+    item.querySelector('.timeline-date').textContent = t.timelineDates[i];
+    item.querySelector('.timeline-role').textContent = t.timelineRoles[i];
+    item.querySelector('.timeline-company').textContent = t.timelineCompanies[i];
+    item.querySelector('.timeline-desc').textContent = t.timelineDescs[i];
+  });
+
+  document.querySelector('#contact .sec-title').textContent = t.contactTitle;
+  document.querySelector('.contact-head').innerHTML = t.contactHeadHTML;
+  document.querySelector('.contact-sub').textContent = t.contactSub;
+  document.querySelector('#contact .btn-primary').textContent = t.sendMsg;
+  document.querySelectorAll('.contact-link').forEach((link, i) => {
+    link.querySelector('.cl-name').textContent = t.linkNames[i];
+    link.querySelector('.cl-sub').textContent = t.linkSubs[i];
+  });
+
+  document.querySelector('footer p').textContent = t.footer;
+
+  const toggleBtn = document.getElementById('langToggle');
+  if (toggleBtn) toggleBtn.textContent = t.toggleLabel;
+
+  try { localStorage.setItem('portfolioLang', lang); } catch(e) {}
+}
+
+document.getElementById('langToggle').addEventListener('click', () => {
+  const current = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+  applyLang(current === 'ar' ? 'en' : 'ar');
+});
+
+let savedLang = 'en';
+try { savedLang = localStorage.getItem('portfolioLang') || 'en'; } catch(e) {}
+applyLang(savedLang);
 </script>
 </body>
 </html>
