@@ -2,10 +2,10 @@
   var U='Salehmsa';
   var URLS=[
     'https://github.com/Salehmsa/olist-delay-prediction-mlops',
-    'https://github.com/Salehmsa/n8n-ai-data-analyst',
+    'demos/n8n-ai-data-analyst/',
     'https://github.com/Salehmsa/noortrade-agent-core',
     'https://salehmsa.github.io/IT-Sales-Marketing-Intelligence/',
-    'https://salehmsa.github.io/MIS-Project1-Analytics/',
+    'https://salehmsa.github.io/MIS-Project1-Analytics/dashboard/',
     'https://github.com/Salehmsa/Saudi-Supermarket-Sales-PowerBI',
     'https://salehmsa.github.io/Flight-Status-Data-Analysis/',
     'https://salehmsa.github.io/Customer-Trends-Data-Analysis/'
@@ -27,12 +27,6 @@
       card.dataset.linked='1';
       var url=URLS[i];
       card.style.cursor='pointer';
-      // أضف زر "View Project" داخل البطاقة
-      var btn=document.createElement('a');
-      btn.href=url;btn.target='_blank';
-      btn.textContent='→ View Project';
-      btn.style.cssText='display:inline-block;margin-top:10px;font-size:.75rem;color:#00ffc3;text-decoration:none;font-weight:600';
-      card.appendChild(btn);
       card.addEventListener('click',function(e){if(!e.target.closest('a,button'))window.open(url,'_blank');});
     });
   }
