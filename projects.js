@@ -1,10 +1,14 @@
 (function(){
   var U='Salehmsa';
   var URLS=[
-    'https://salehmsa.github.io/Africa-Sales-Analytics-FY2022/',
-    'https://github.com/Salehmsa/Customer-Trends-Data-Analysis',
+    'https://github.com/Salehmsa/olist-delay-prediction-mlops',
+    'https://github.com/Salehmsa/n8n-ai-data-analyst',
+    'https://salehmsa.github.io/IT-Sales-Marketing-Intelligence/',
+    'https://salehmsa.github.io/MIS-Project1-Analytics/',
+    'https://github.com/Salehmsa/Saudi-Supermarket-Sales-PowerBI',
     'https://salehmsa.github.io/Flight-Status-Data-Analysis/',
-    'https://github.com/Salehmsa/Salary-Prediction-Using-ML'
+    'https://salehmsa.github.io/Customer-Trends-Data-Analysis/',
+    'https://salehmsa.github.io/Africa-Sales-Analytics-FY2022/'
   ];
   function timeAgo(d){var days=(Date.now()-new Date(d))/86400000;if(days<1)return'Today';if(days<7)return Math.floor(days)+'d ago';if(days<30)return Math.floor(days/7)+'w ago';return Math.floor(days/30)+'mo ago';}
   function updateHeroCounter(n){var els=document.querySelectorAll('p,span,div,h3,h4,small,strong');for(var i=0;i<els.length;i++){var el=els[i];if(el.children.length===0&&el.textContent.trim()==='Projects'){var prev=el.previousElementSibling;if(prev&&/^\d+\+?$/.test(prev.textContent.trim())){prev.textContent=n+'+';return;}var par=el.parentElement;if(par){var kids=par.children;for(var j=0;j<kids.length;j++){if(kids[j]!==el&&/^\d+\+?$/.test(kids[j].textContent.trim())){kids[j].textContent=n+'+';return;}}}}}}
@@ -17,7 +21,7 @@
     if(found.length<4)found=Array.from(sec.querySelectorAll('[class*="card"],[class*="project"],[class*="item"]')).filter(function(a){return!a.closest('#github-live');});
     // طريقة 3: divs تحتوي h3/h4
     if(found.length<4){found=Array.from(sec.querySelectorAll('div')).filter(function(d){return d.querySelector('h2,h3,h4')&&!d.closest('#github-live')&&!d.id.includes('github')&&d.offsetWidth>150&&d.offsetWidth<window.innerWidth*0.7;});}
-    var cards=found.slice(0,4);
+    var cards=found.slice(0,URLS.length);
     cards.forEach(function(card,i){
       if(!URLS[i]||card.dataset.linked)return;
       card.dataset.linked='1';
