@@ -1,20 +1,20 @@
 (function(){
   var U='Salehmsa';
   var URLS=[
-    'demos/olist-mlops/',
-    'demos/n8n-ai-data-analyst/',
-    'demos/noortrade-agent/',
+    'https://salehmsa.github.io/demos/olist-mlops/',
+    'https://salehmsa.github.io/demos/n8n-ai-data-analyst/',
+    'https://salehmsa.github.io/demos/noortrade-agent/',
     'https://salehmsa.github.io/IT-Sales-Marketing-Intelligence/',
     'https://salehmsa.github.io/MIS-Project1-Analytics/dashboard/',
-    'demos/saudi-supermarket-sales/',
+    'https://salehmsa.github.io/demos/saudi-supermarket-sales/',
     'https://salehmsa.github.io/Flight-Status-Data-Analysis/',
     'https://salehmsa.github.io/Customer-Trends-Data-Analysis/'
   ];
   var DEMOS={
-    'olist-delay-prediction-mlops':'demos/olist-mlops/',
-    'n8n-ai-data-analyst':'demos/n8n-ai-data-analyst/',
-    'noortrade-agent-core':'demos/noortrade-agent/',
-    'Saudi-Supermarket-Sales-PowerBI':'demos/saudi-supermarket-sales/',
+    'olist-delay-prediction-mlops':'https://salehmsa.github.io/demos/olist-mlops/',
+    'n8n-ai-data-analyst':'https://salehmsa.github.io/demos/n8n-ai-data-analyst/',
+    'noortrade-agent-core':'https://salehmsa.github.io/demos/noortrade-agent/',
+    'Saudi-Supermarket-Sales-PowerBI':'https://salehmsa.github.io/demos/saudi-supermarket-sales/',
     'MIS-Project1-Analytics':'https://salehmsa.github.io/MIS-Project1-Analytics/dashboard/'
   };
   function timeAgo(d){var days=(Date.now()-new Date(d))/86400000;if(days<1)return'Today';if(days<7)return Math.floor(days)+'d ago';if(days<30)return Math.floor(days/7)+'w ago';return Math.floor(days/30)+'mo ago';}
