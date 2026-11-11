@@ -163,6 +163,16 @@
   body.rtl { font-family: 'Cairo', 'Inter', sans-serif; }
   body.rtl .hero-tag, body.rtl .timeline-date, body.rtl .lang-toggle { font-family: 'Cairo', sans-serif; letter-spacing: 0; }
   body.rtl .nav-links a { letter-spacing: 0; }
+  .wip-wrap { margin-top: 2.5rem; }
+  .wip-head { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; color: var(--accent3); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+  .wip-head::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent3); }
+  .wip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+  .wip-box { background: var(--surface); border: 1px dashed rgba(245,158,11,0.35); border-radius: 10px; padding: 1.1rem 1.25rem; display: flex; gap: 1rem; align-items: flex-start; }
+  .wip-ico { font-size: 1.5rem; flex-shrink: 0; }
+  .wip-kind { font-family: var(--font-mono); font-size: 10px; color: var(--accent3); margin-bottom: 4px; }
+  .wip-name { font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+  .wip-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.7; }
+  body.rtl .wip-head, body.rtl .wip-kind { letter-spacing: 0; }
 </style>
 </head>
 <body>
@@ -313,8 +323,8 @@
     <div class="skill-card" style="--card-accent:var(--accent3);">
       <div class="skill-icon">🏗️</div>
       <div class="skill-name">Data Modeling &amp; Warehousing</div>
-      <div class="skill-desc">Designing star-schema models and analytics-ready data layers on modern warehouses, with tested, documented transformations.</div>
-      <div class="skill-tags"><span class="tag a">Star Schema</span><span class="tag a">SQL Server</span><span class="tag a">BigQuery</span><span class="tag a">dbt</span></div>
+      <div class="skill-desc">Designing star-schema models and analytics-ready data layers on SQL Server and BigQuery.</div>
+      <div class="skill-tags"><span class="tag a">Star Schema</span><span class="tag a">SQL Server</span><span class="tag a">BigQuery</span></div>
       <div class="skill-bar-wrap">
         <div class="skill-bar-label"><span>Proficiency</span><span>70%</span></div>
         <div class="skill-bar-track"><div class="skill-bar-fill" style="--bar-clr:var(--accent3);" data-w="70"></div></div>
@@ -400,6 +410,13 @@
       <div class="skill-tags"><span class="tag b">Python</span><span class="tag b">Pandas</span><span class="tag b">Chart.js</span></div>
     </div>
 
+  </div>
+  <div class="wip-wrap">
+    <div class="wip-head">In Progress</div>
+    <div class="wip-grid">
+      <div class="wip-box"><div class="wip-ico">🎯</div><div><div class="wip-kind">CERTIFICATION</div><div class="wip-name">Microsoft PL-300: Power BI Data Analyst</div><div class="wip-desc">Preparing for the Microsoft Power BI Data Analyst Associate certification exam.</div></div></div>
+      <div class="wip-box"><div class="wip-ico">☕</div><div><div class="wip-kind">PROJECT</div><div class="wip-name">Sadu Coffee Analytics — Modern Data Stack</div><div class="wip-desc">Sales analytics on synthetic Saudi-market data with Fivetran, dbt, and BigQuery — from trusted data models to an AI agent that answers through defined metrics.</div></div></div>
+    </div>
   </div>
   <p style="margin-top:2rem; color:var(--muted); font-size:0.9rem;">Explore the full code and notebooks on <a href="https://github.com/Salehmsa" style="color:var(--accent);">GitHub — github.com/Salehmsa</a></p>
 </section>
@@ -551,7 +568,7 @@ en: {
     "Using generative AI tools in data analysis and building intelligent AI-powered solutions.",
     "Taking models from notebook to production: experiment tracking and model registry, API serving, containerization, automated testing, CI/CD, and monitoring.",
     "Designing AI-powered automation workflows that analyze data, generate charts, and deliver reports without manual effort.",
-    "Designing star-schema models and analytics-ready data layers on modern warehouses, with tested, documented transformations.",
+    "Designing star-schema models and analytics-ready data layers on SQL Server and BigQuery.",
     "Building and evaluating neural models for text, including Arabic sentiment analysis comparing LSTM baselines with Transformers."
   ],
   projectsTitle: "Selected Projects",
@@ -575,6 +592,10 @@ en: {
     "Python, SQL, and Power BI analysis of 3,900 retail transactions, with a live interactive dashboard.",
     "Regional sales analytics across 9 dealer cities in Botswana and South Africa, delivered as a bilingual interactive dashboard."
   ],
+  wipTitle: "In Progress",
+  wipKinds: ["CERTIFICATION", "PROJECT"],
+  wipNames: ["Microsoft PL-300: Power BI Data Analyst", "Sadu Coffee Analytics — Modern Data Stack"],
+  wipDescs: ["Preparing for the Microsoft Power BI Data Analyst Associate certification exam.", "Sales analytics on synthetic Saudi-market data with Fivetran, dbt, and BigQuery — from trusted data models to an AI agent that answers through defined metrics."],
   projectsFooterHTML: 'Explore the full code and notebooks on <a href="https://github.com/Salehmsa" style="color:var(--accent);">GitHub — github.com/Salehmsa</a>',
   certsTitle: "Certifications & Diplomas",
   certNames: ["Data Analyst Professional Certificate","Data Science Professional Certificate","Power BI Professional Training","Python for Data Analysis","Machine Learning Training","Data Analytics Courses","PMI-PMP","PMI-ACP"],
@@ -620,7 +641,7 @@ ar: {
     "استخدام أدوات الذكاء الاصطناعي التوليدي في تحليل البيانات وبناء حلول ذكية.",
     "نقل النماذج من الـ notebook إلى الإنتاج: تتبع التجارب وسجل النماذج، وتقديم النموذج عبر API، والحاويات، والاختبارات الآلية، وCI/CD، والمراقبة.",
     "تصميم مسارات أتمتة مدعومة بالذكاء الاصطناعي تحلل البيانات وتولّد الرسوم البيانية وتسلّم التقارير دون جهد يدوي.",
-    "تصميم نماذج Star Schema وطبقات بيانات جاهزة للتحليل على مستودعات البيانات الحديثة، مع تحويلات موثّقة ومختبرة.",
+    "تصميم نماذج Star Schema وطبقات بيانات جاهزة للتحليل على SQL Server وBigQuery.",
     "بناء وتقييم النماذج العصبية للنصوص، ومنها تحليل المشاعر للنصوص العربية بمقارنة نماذج LSTM مع Transformers."
   ],
   projectsTitle: "أبرز المشاريع",
@@ -644,6 +665,10 @@ ar: {
     "تحليل 3,900 عملية بيع بالتجزئة باستخدام Python وSQL وPower BI، مع لوحة تفاعلية مباشرة.",
     "تحليلات مبيعات إقليمية عبر 9 مدن للوكلاء في بوتسوانا وجنوب أفريقيا، مقدَّمة في لوحة تفاعلية ثنائية اللغة."
   ],
+  wipTitle: "قيد الإنجاز",
+  wipKinds: ["شهادة", "مشروع"],
+  wipNames: ["Microsoft PL-300: محلل بيانات Power BI", "Sadu Coffee Analytics — حزمة البيانات الحديثة"],
+  wipDescs: ["التحضير لاختبار شهادة Microsoft Power BI Data Analyst Associate.", "تحليلات مبيعات على بيانات اصطناعية تحاكي السوق السعودي باستخدام Fivetran وdbt وBigQuery — من نماذج بيانات موثوقة إلى وكيل ذكاء اصطناعي يجيب عبر مقاييس معرّفة."],
   projectsFooterHTML: 'استعرض الكود الكامل والـ notebooks على <a href="https://github.com/Salehmsa" style="color:var(--accent);">GitHub — github.com/Salehmsa</a>',
   certsTitle: "الشهادات والدبلومات",
   certNames: ["شهادة محترف تحليل البيانات","شهادة محترف علم البيانات","تدريب احترافي في Power BI","بايثون لتحليل البيانات","تدريب في التعلم الآلي","دورات تحليل البيانات","PMI-PMP","PMI-ACP"],
@@ -697,6 +722,13 @@ function applyLang(lang) {
   document.querySelectorAll('#projects .skill-card').forEach((card, i) => {
     card.querySelector('.skill-name').textContent = t.projectNames[i];
     card.querySelector('.skill-desc').textContent = t.projectDescs[i];
+  });
+  const wipHead = document.querySelector('.wip-head');
+  if (wipHead) wipHead.textContent = t.wipTitle;
+  document.querySelectorAll('.wip-box').forEach((box, i) => {
+    box.querySelector('.wip-kind').textContent = t.wipKinds[i];
+    box.querySelector('.wip-name').textContent = t.wipNames[i];
+    box.querySelector('.wip-desc').textContent = t.wipDescs[i];
   });
   const projFooter = document.querySelector('#projects p');
   if (projFooter) projFooter.innerHTML = t.projectsFooterHTML;
