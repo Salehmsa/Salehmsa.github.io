@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saudi Supermarket Sales — Live Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--font:'Inter','Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;--mono:'Space Mono',ui-monospace,Consolas,monospace}
+:root[data-theme="light"]{--bg:#F3F6F4;--surface:#FFFFFF;--surface2:#F0F4F2;--line:#DCE4DF;--ink:#17231D;--muted:#5E6E66;--accent:#005931;--accent-ink:#FFFFFF;--accent-soft:#E3F0E9;--gold:#A9820F;--risk:#B3261E;--good:#1B7F4B;--head1:#003D22;--head2:#0B6B41;--shadow:0 1px 2px rgba(16,32,24,.06)}
+:root[data-theme="dark"]{--bg:#070B0F;--surface:#0E151C;--surface2:#151E27;--line:#22303B;--ink:#E6EDF3;--muted:#8A97A3;--accent:#3FCF93;--accent-ink:#04140D;--accent-soft:rgba(63,207,147,.10);--gold:#E0B84A;--risk:#F0736A;--good:#4CD08F;--head1:#062A1A;--head2:#0B5A38;--shadow:none}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.6;font-size:14px;-webkit-font-smoothing:antialiased}
+body.rtl{font-family:'Cairo','Inter',system-ui,Tahoma,sans-serif}
+a{color:var(--accent)}
+code,.mono{font-family:var(--mono);font-size:.86em}
+body.rtl code{direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:1240px;margin:0 auto;padding:16px 16px 48px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.back{font-size:12.5px;text-decoration:none;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:999px;background:var(--surface)}
+.back:hover{color:var(--ink)}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn{font-family:var(--font);font-size:12.5px;font-weight:600;cursor:pointer;color:var(--ink);background:var(--surface);border:1px solid var(--line);padding:6px 12px;border-radius:999px;min-height:34px}
+.tbtn:hover{border-color:var(--accent)}
+.hero{background:linear-gradient(135deg,var(--head1),var(--head2));color:#fff;border-radius:16px;padding:22px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.hero h1{font-size:clamp(20px,3.2vw,28px);line-height:1.25;font-weight:700}
+.hero p{opacity:.88;font-size:13.5px;margin-top:6px;max-width:760px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:11.5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.grid{display:grid;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.card h3{font-size:14.5px;font-weight:700;margin-bottom:12px}
+h2.sec{font-size:17px;margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+h2.sec::before{content:"";width:4px;height:18px;border-radius:2px;background:var(--accent)}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(165px,1fr));margin-top:14px}
+.kpi{border-top:3px solid var(--accent)}
+.kpi .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+body.rtl .kpi .k{letter-spacing:0;font-size:12px}
+.kpi .v{font-size:25px;font-weight:700;line-height:1.25;margin-top:4px;direction:ltr;unicode-bidi:isolate}
+body.rtl .kpi .v{text-align:right}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:2px}
+.ins{background:var(--accent-soft);border-inline-start:3px solid var(--accent);border-radius:8px;padding:9px 12px;font-size:12.8px;margin-top:12px}
+.warn{background:color-mix(in srgb,var(--gold) 14%,transparent);border-inline-start:3px solid var(--gold);border-radius:8px;padding:10px 13px;font-size:13px}
+.hrow{display:grid;grid-template-columns:minmax(84px,34%) 1fr auto;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.track{background:var(--surface2);border-radius:6px;height:12px;overflow:hidden}
+.fill{background:var(--accent);height:100%;border-radius:6px;transition:width .35s}
+.hval{white-space:nowrap;font-weight:600;font-size:12.5px;direction:ltr;unicode-bidi:isolate}
+.sub{color:var(--muted);font-weight:400;font-size:11.5px}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{font-size:11.5px;color:var(--muted);font-weight:600;text-align:start;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.t td{padding:8px;border-bottom:1px solid var(--line)}
+table.t tr:last-child td{border-bottom:0}
+table.t .n{text-align:end;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.tscroll{overflow-x:auto}
+.bad{color:var(--risk);font-weight:700}.ok{color:var(--good);font-weight:700}.amb{color:var(--gold);font-weight:700}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;padding:3px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+footer{margin-top:28px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:560px){.wrap{padding:12px 12px 40px}.hero{padding:18px}.card{padding:14px}}
+
+
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px;align-items:end}
+.filters label{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.filters select{width:100%;font-family:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-height:38px}
+.filters .tbtn{border-radius:9px;min-height:38px;width:100%}
+.r3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:14px}
+.r21{grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-top:14px}
+@media(max-width:860px){.r21{grid-template-columns:1fr}}
+.trend{display:flex;align-items:flex-end;gap:10px;height:210px;padding-top:22px;direction:ltr}
+.tcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.tval{font-size:12px;font-weight:700;margin-bottom:4px}
+.tbar{width:100%;max-width:74px;background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 70%,#000));border-radius:6px 6px 0 0;min-height:3px;transition:height .35s}
+.tlbl{font-size:11px;color:var(--muted);margin-top:6px;white-space:nowrap}
+.chip{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;margin-top:4px;background:var(--surface2);color:var(--muted)}
+.chip.amb{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}
+.chip.bad{background:color-mix(in srgb,var(--risk) 16%,transparent);color:var(--risk)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:560px){.two{grid-template-columns:1fr}.trend{gap:5px}.tval{font-size:10.5px}.tlbl{font-size:9.5px}}
+.cap{font-size:10.5px;letter-spacing:.06em;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:4px}
+.act{display:grid;grid-template-columns:26px 1fr;gap:10px;margin:10px 0;font-size:13px}
+.num{width:24px;height:24px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body data-title-en="Saudi Supermarket Sales — Live Dashboard" data-title-ar="مبيعات السوبرماركت السعودي — لوحة مباشرة">
+<div class="wrap">
+<div class="topbar"><a class="back" href="../../#projects"><span  data-en="← Portfolio" data-ar="معرض الأعمال →">← Portfolio</span></a><div class="ctrls"><a class="tbtn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://github.com/Salehmsa/Saudi-Supermarket-Sales-PowerBI" target="_blank" rel="noopener">GitHub ↗</a><button class="tbtn" id="themeBtn" type="button">☾ Dark</button><button class="tbtn" id="langBtn" type="button">العربية</button></div></div>
+<header class="hero"><div><h1><span  data-en="Saudi Supermarket Sales — Live Dashboard" data-ar="مبيعات السوبرماركت السعودي — لوحة مباشرة">Saudi Supermarket Sales — Live Dashboard</span></h1><p id="heroSub"></p></div><div class="pills"><span class="pill"><span  data-en="All values in SAR · net sales exclude VAT" data-ar="جميع القيم بالريال · صافي المبيعات بدون الضريبة">All values in SAR · net sales exclude VAT</span></span><span class="pill" id="fpill"></span></div></header><section class="filters"><div><label for="f_region"><span  data-en="Region" data-ar="المنطقة">Region</span></label><select id="f_region"></select></div><div><label for="f_city"><span  data-en="City" data-ar="المدينة">City</span></label><select id="f_city"></select></div><div><label for="f_cat"><span  data-en="Category" data-ar="الفئة">Category</span></label><select id="f_cat"></select></div><div><label for="f_seg"><span  data-en="Customer segment" data-ar="شريحة العملاء">Customer segment</span></label><select id="f_seg"></select></div><div><button class="tbtn" id="reset" type="button"><span  data-en="Reset filters" data-ar="إعادة ضبط الفلاتر">Reset filters</span></button></div></section><div id="out"></div><footer><span  data-en="Web version of the project&#x27;s Power BI report, recalculated in the browser from the same 48-transaction sample dataset. A small sample: an exercise in modelling and dashboard design, not a market conclusion." data-ar="نسخة ويب من تقرير Power BI للمشروع، تُعاد حساباتها في المتصفح من نفس عيّنة البيانات (48 معاملة). عيّنة صغيرة: تمرين في النمذجة وتصميم اللوحات وليست استنتاجًا عن السوق.">Web version of the project's Power BI report, recalculated in the browser from the same 48-transaction sample dataset. A small sample: an exercise in modelling and dashboard design, not a market conclusion.</span></footer>
+</div>
+<script>
+const DASH={lang:'en',theme:'light',onChange:[]};
+try{DASH.lang=localStorage.getItem('portfolioLang')||'en';DASH.theme=localStorage.getItem('dashTheme')||'light';}catch(e){}
+function applyShell(){
+  const ar=DASH.lang==='ar',R=document.documentElement;
+  R.lang=DASH.lang;R.dir=ar?'rtl':'ltr';R.dataset.theme=DASH.theme;document.body.classList.toggle('rtl',ar);
+  document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=ar?el.dataset.ar:el.dataset.en;});
+  document.getElementById('langBtn').textContent=ar?'English':'العربية';
+  document.getElementById('themeBtn').textContent=DASH.theme==='dark'?(ar?'☀ فاتح':'☀ Light'):(ar?'☾ غامق':'☾ Dark');
+  document.title=ar?document.body.dataset.titleAr:document.body.dataset.titleEn;
+  DASH.onChange.forEach(f=>f());
+}
+document.getElementById('langBtn').addEventListener('click',()=>{DASH.lang=DASH.lang==='ar'?'en':'ar';try{localStorage.setItem('portfolioLang',DASH.lang);}catch(e){}applyShell();});
+document.getElementById('themeBtn').addEventListener('click',()=>{DASH.theme=DASH.theme==='dark'?'light':'dark';try{localStorage.setItem('dashTheme',DASH.theme);}catch(e){}applyShell();});
+
+const RAW=[["2025-01-04","Madinah","Western","Cooking Oil 1.5L","Grocery",1,0.0,17.5,0.0,17.5,2.62,20.12,"Card","Regular"],["2025-01-05","Riyadh","Central","Toothpaste 120ml","Personal Care",1,0.0,9.75,0.0,9.75,1.46,11.21,"Apple Pay","Regular"],["2025-01-07","Tabuk","Northern","Tomatoes 1kg","Produce",1,0.0,5.5,0.0,5.5,0.82,6.32,"Mada","Regular"],["2025-01-13","Abha","Southern","Fresh Milk 1L","Dairy",1,0.05,6.25,0.31,5.94,0.89,6.83,"Mada","Regular"],["2025-01-15","Tabuk","Northern","Laundry Detergent 2kg","Household",1,0.1,31.0,3.1,27.9,4.18,32.08,"Card","Regular"],["2025-01-21","Al Khobar","Eastern","Fresh Milk 1L","Dairy",2,0.1,12.5,1.25,11.25,1.69,12.94,"Cash","Regular"],["2025-01-25","Dammam","Eastern","Arabic Coffee Ready-to-Drink","Beverages",2,0.0,16.0,0.0,16.0,2.4,18.4,"Card","Regular"],["2025-01-29","Jeddah","Western","Chicken Nuggets 750g","Frozen",2,0.0,46.0,0.0,46.0,6.9,52.9,"Cash","Loyalty Member"],["2025-01-29","Dammam","Eastern","Arabic Coffee 250g","Grocery",3,0.0,84.0,0.0,84.0,12.6,96.6,"Card","Loyalty Member"],["2025-01-30","Riyadh","Central","Dishwashing Liquid 750ml","Household",1,0.15,13.5,2.02,11.48,1.72,13.2,"Cash","Regular"],["2025-02-04","Jeddah","Western","Pasta 500g","Grocery",1,0.0,7.25,0.0,7.25,1.09,8.34,"Card","Loyalty Member"],["2025-02-06","Jeddah","Western","Whole Wheat Bread","Grocery",5,0.2,22.5,4.5,18.0,2.7,20.7,"Apple Pay","New Customer"],["2025-02-09","Al Khobar","Eastern","Pasta 500g","Grocery",2,0.05,14.5,0.73,13.77,2.07,15.84,"Mada","Regular"],["2025-02-10","Jeddah","Western","Dates 1kg","Grocery",2,0.0,64.0,0.0,64.0,9.6,73.6,"Mada","Loyalty Member"],["2025-02-13","Tabuk","Northern","Cheddar Cheese 200g","Dairy",2,0.0,29.0,0.0,29.0,4.35,33.35,"Apple Pay","Loyalty Member"],["2025-02-22","Jeddah","Western","Chicken Nuggets 750g","Frozen",5,0.0,115.0,0.0,115.0,17.25,132.25,"Apple Pay","Regular"],["2025-03-01","Jeddah","Western","Bottled Water 12-pack","Beverages",2,0.2,20.0,4.0,16.0,2.4,18.4,"Apple Pay","Regular"],["2025-03-06","Jeddah","Western","Dates 1kg","Grocery",2,0.0,64.0,0.0,64.0,9.6,73.6,"Card","Loyalty Member"],["2025-03-07","Jeddah","Western","Eggs 30-pack","Dairy",3,0.05,68.85,3.44,65.41,9.81,75.22,"Card","Regular"],["2025-03-09","Madinah","Western","Shampoo 400ml","Personal Care",5,0.0,130.0,0.0,130.0,19.5,149.5,"Cash","Loyalty Member"],["2025-03-09","Makkah","Western","Mixed Nuts 300g","Snacks",1,0.1,24.0,2.4,21.6,3.24,24.84,"Card","Loyalty Member"],["2025-03-10","Dammam","Eastern","Orange Juice 1L","Beverages",4,0.05,38.0,1.9,36.1,5.42,41.52,"Card","Loyalty Member"],["2025-03-12","Madinah","Western","Arabic Coffee Ready-to-Drink","Beverages",3,0.15,24.0,3.6,20.4,3.06,23.46,"Mada","Regular"],["2025-03-13","Riyadh","Central","Chocolate Bar 100g","Snacks",1,0.15,7.5,1.12,6.38,0.96,7.34,"Cash","Loyalty Member"],["2025-03-25","Jeddah","Western","Chocolate Bar 100g","Snacks",5,0.05,37.5,1.88,35.62,5.34,40.96,"Cash","Loyalty Member"],["2025-03-26","Jeddah","Western","Cooking Oil 1.5L","Grocery",3,0.1,52.5,5.25,47.25,7.09,54.34,"Card","Regular"],["2025-03-28","Al Khobar","Eastern","Laundry Detergent 2kg","Household",2,0.0,62.0,0.0,62.0,9.3,71.3,"Apple Pay","Regular"],["2025-03-30","Riyadh","Central","Croissants 4-pack","Bakery",1,0.1,11.0,1.1,9.9,1.49,11.39,"Cash","Loyalty Member"],["2025-04-13","Jeddah","Western","Fresh Milk 1L","Dairy",1,0.0,6.25,0.0,6.25,0.94,7.19,"Apple Pay","Regular"],["2025-04-13","Tabuk","Northern","Cooking Oil 1.5L","Grocery",4,0.1,70.0,7.0,63.0,9.45,72.45,"Card","Loyalty Member"],["2025-04-14","Al Khobar","Eastern","Baby Diapers Pack","Baby",1,0.0,54.0,0.0,54.0,8.1,62.1,"Mada","Loyalty Member"],["2025-04-25","Makkah","Western","Baby Diapers Pack","Baby",1,0.05,54.0,2.7,51.3,7.69,58.99,"Cash","Regular"],["2025-04-25","Jeddah","Western","Chocolate Bar 100g","Snacks",1,0.0,7.5,0.0,7.5,1.12,8.62,"Mada","Regular"],["2025-04-29","Jeddah","Western","Toothpaste 120ml","Personal Care",4,0.1,39.0,3.9,35.1,5.26,40.36,"Cash","New Customer"],["2025-05-04","Makkah","Western","Bottled Water 12-pack","Beverages",5,0.05,50.0,2.5,47.5,7.12,54.62,"Mada","New Customer"],["2025-05-05","Al Khobar","Eastern","Laundry Detergent 2kg","Household",1,0.15,31.0,4.65,26.35,3.95,30.3,"Cash","Loyalty Member"],["2025-05-12","Abha","Southern","Arabic Coffee 250g","Grocery",1,0.0,28.0,0.0,28.0,4.2,32.2,"Mada","Loyalty Member"],["2025-05-12","Jeddah","Western","Toothpaste 120ml","Personal Care",3,0.15,29.25,4.39,24.86,3.73,28.59,"Mada","New Customer"],["2025-05-22","Makkah","Western","Potato Chips 150g","Snacks",1,0.0,6.0,0.0,6.0,0.9,6.9,"Apple Pay","Regular"],["2025-05-24","Jeddah","Western","Chocolate Bar 100g","Snacks",1,0.0,7.5,0.0,7.5,1.12,8.62,"Card","Loyalty Member"],["2025-05-26","Abha","Southern","Baby Diapers Pack","Baby",1,0.05,54.0,2.7,51.3,7.69,58.99,"Card","Regular"],["2025-06-17","Al Khobar","Eastern","Baby Diapers Pack","Baby",1,0.2,54.0,10.8,43.2,6.48,49.68,"Mada","Regular"],["2025-06-18","Abha","Southern","Potato Chips 150g","Snacks",2,0.15,12.0,1.8,10.2,1.53,11.73,"Cash","Loyalty Member"],["2025-07-05","Riyadh","Central","Chicken Nuggets 750g","Frozen",1,0.2,23.0,4.6,18.4,2.76,21.16,"Apple Pay","Regular"],["2025-07-07","Makkah","Western","Pasta 500g","Grocery",2,0.15,14.5,2.17,12.33,1.85,14.18,"Apple Pay","Regular"],["2025-07-13","Riyadh","Central","Toothpaste 120ml","Personal Care",2,0.0,19.5,0.0,19.5,2.92,22.42,"Apple Pay","Loyalty Member"],["2025-07-13","Dammam","Eastern","Cooking Oil 1.5L","Grocery",1,0.15,17.5,2.62,14.88,2.23,17.11,"Card","New Customer"],["2025-07-24","Abha","Southern","Potato Chips 150g","Snacks",1,0.0,6.0,0.0,6.0,0.9,6.9,"Cash","Loyalty Member"]];
+const D=RAW.map(r=>({d:r[0],m:r[0].slice(0,7),city:r[1],region:r[2],product:r[3],cat:r[4],q:r[5],pct:r[6],gross:r[7],disc:r[8],net:r[9],vat:r[10],total:r[11],pay:r[12],seg:r[13]}));
+const NAMES={Western:'الغربية',Central:'الوسطى',Eastern:'الشرقية',Northern:'الشمالية',Southern:'الجنوبية',
+ Abha:'أبها','Al Khobar':'الخبر',Dammam:'الدمام',Jeddah:'جدة',Madinah:'المدينة المنورة',Makkah:'مكة المكرمة',Riyadh:'الرياض',Tabuk:'تبوك',
+ Baby:'مستلزمات الأطفال',Bakery:'المخبوزات',Beverages:'المشروبات',Dairy:'الألبان',Frozen:'المجمدات',Grocery:'البقالة',Household:'المنزلية','Personal Care':'العناية الشخصية',Produce:'الخضار والفواكه',Snacks:'الوجبات الخفيفة',
+ 'Apple Pay':'Apple Pay',Card:'بطاقة',Cash:'نقدًا',Mada:'مدى','Loyalty Member':'عضو ولاء','New Customer':'عميل جديد',Regular:'عميل اعتيادي'};
+const MON={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ar:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']};
+const st={region:'',city:'',cat:'',seg:''};
+const L=(en,ar)=>DASH.lang==='ar'?ar:en;
+const nm=v=>DASH.lang==='ar'&&NAMES[v]?NAMES[v]:v;
+const mo=m=>MON[DASH.lang][+m.slice(5)-1]+' '+m.slice(0,4);
+const f0=n=>Math.round(n).toLocaleString('en-US');
+const f1=n=>n.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+const p0=n=>Math.round(n*100)+'%';
+const p1=n=>(n*100).toFixed(1)+'%';
+const dv=(a,b)=>b?a/b:0;
+const sum=(rs,k)=>rs.reduce((s,r)=>s+r[k],0);
+const B=s=>'<b>'+s+'</b>';
+function grp(rs,key){const m=new Map();rs.forEach(r=>{const g=m.get(r[key])||{k:r[key],net:0,gross:0,disc:0,n:0};g.net+=r.net;g.gross+=r.gross;g.disc+=r.disc;g.n++;m.set(r[key],g);});return [...m.values()].sort((a,b)=>b.net-a.net);}
+function bars(list,tot,sub){const mx=Math.max(...list.map(x=>x.net),0.0001);return list.map(x=>'<div class="hrow"><div>'+nm(x.k)+'</div><div class="track"><div class="fill" style="width:'+(100*x.net/mx).toFixed(1)+'%"></div></div><div class="hval">'+sub(x,tot)+'</div></div>').join('');}
+function fill(id,vals,all){const el=document.getElementById('f_'+id);el.innerHTML='<option value="">'+all+'</option>'+vals.map(v=>'<option value="'+v+'">'+nm(v)+'</option>').join('');el.value=vals.includes(st[id])?st[id]:'';st[id]=el.value;}
+function filters(){const u=k=>[...new Set(D.map(r=>r[k]))].sort();
+  fill('region',u('region'),L('All regions','كل المناطق'));
+  fill('city',[...new Set(D.filter(r=>!st.region||r.region===st.region).map(r=>r.city))].sort(),L('All cities','كل المدن'));
+  fill('cat',u('cat'),L('All categories','كل الفئات'));fill('seg',u('seg'),L('All segments','كل الشرائح'));}
+function render(){
+  filters();
+  const rs=D.filter(r=>(!st.region||r.region===st.region)&&(!st.city||r.city===st.city)&&(!st.cat||r.cat===st.cat)&&(!st.seg||r.seg===st.seg));
+  const act=[st.region,st.city,st.cat,st.seg].filter(Boolean).map(nm);
+  document.getElementById('fpill').textContent=L('Filters: ','الفلاتر: ')+(act.length?act.join(' · '):L('none (all data)','بدون (كل البيانات)'));
+  const out=document.getElementById('out');
+  if(!rs.length){document.getElementById('heroSub').textContent='';out.innerHTML='<div class="card empty" style="margin-top:14px">'+L('No transactions match these filters. Reset the filters to see all data.','لا توجد معاملات تطابق هذه الفلاتر. أعد ضبط الفلاتر لعرض كل البيانات.')+'</div>';return;}
+  const net=sum(rs,'net'),gross=sum(rs,'gross'),disc=sum(rs,'disc'),vat=sum(rs,'vat'),total=sum(rs,'total'),units=sum(rs,'q'),n=rs.length,dr=dv(disc,gross);
+  const ds=rs.map(r=>r.d).sort();
+  const cities=grp(rs,'city'),regions=grp(rs,'region'),cats=grp(rs,'cat'),prods=grp(rs,'product'),segs=grp(rs,'seg'),pays=grp(rs,'pay'),months=grp(rs,'m').sort((a,b)=>a.k<b.k?-1:1);
+  document.getElementById('heroSub').textContent=ds[0]+' → '+ds[ds.length-1]+' · '+n+L(' invoices · ',' فاتورة · ')+cities.length+L(' cities · ',' مدن · ')+prods.length+L(' products',' منتجًا');
+  const drc=dr>0.08?'bad':dr>0.05?'amb':'ok';
+  const kpi=(k,v,s,c)=>'<div class="card kpi"><div class="k">'+k+'</div><div class="v '+(c||'')+'">'+v+'</div><div class="s">'+s+'</div></div>';
+  let h='<section class="grid kpis">'
+   +kpi(L('Net sales','صافي المبيعات'),'SAR '+f0(net),L('Gross ','الإجمالي ')+f0(gross)+L(' − discounts ',' − خصومات ')+f0(disc))
+   +kpi(L('Total incl. VAT','الإجمالي شامل الضريبة'),'SAR '+f0(total),L('VAT collected ','الضريبة المحصّلة ')+f0(vat))
+   +kpi(L('Invoices','الفواتير'),n,units+L(' units · ',' وحدة · ')+f1(dv(units,n))+L(' per invoice',' لكل فاتورة'))
+   +kpi(L('Avg invoice value','متوسط قيمة الفاتورة'),'SAR '+f1(dv(net,n)),L('Net, excluding VAT','صافي، بدون الضريبة'))
+   +kpi(L('Discount rate','معدل الخصم'),p1(dr),'SAR '+f0(disc)+L(' given on gross sales',' خصومات من إجمالي المبيعات'),drc)
+   +kpi(L('Top city','المدينة الأولى'),nm(cities[0].k),p0(dv(cities[0].net,net))+L(' of net sales',' من صافي المبيعات'))+'</section>';
+  // monthly trend
+  const mx=Math.max(...months.map(x=>x.net)),pk=months.reduce((a,b)=>b.net>a.net?b:a),la=months[months.length-1];
+  const tins=months.length<2?L('Only one month in view.','شهر واحد فقط ضمن العرض.'):
+    L(B(mo(pk.k))+' is the peak month: SAR '+f0(pk.net)+' ('+p0(dv(pk.net,net))+' of net sales). The latest month ('+mo(la.k)+') is at '+p0(dv(la.net,pk.net))+' of the peak, and its discount rate is '+p1(dv(la.disc,la.gross))+'.',
+      B(mo(pk.k))+' هو شهر الذروة: '+f0(pk.net)+' ريال ('+p0(dv(pk.net,net))+' من صافي المبيعات). آخر شهر ('+mo(la.k)+') عند '+p0(dv(la.net,pk.net))+' من الذروة، ومعدل الخصم فيه '+p1(dv(la.disc,la.gross))+'.');
+  h+='<section class="grid r21"><div class="card"><h3>'+L('Monthly net sales (SAR) with discount rate','صافي المبيعات الشهري (ريال) مع معدل الخصم')+'</h3><div class="trend">'
+   +months.map(x=>{const r=dv(x.disc,x.gross);return '<div class="tcol"><div class="tval">'+f0(x.net)+'</div><div class="tbar" style="height:'+Math.max(2,70*x.net/mx).toFixed(1)+'%"></div><div class="tlbl">'+mo(x.k)+'</div><div class="chip '+(r>0.08?'bad':r>0.05?'amb':'')+'">'+p1(r)+'</div></div>';}).join('')
+   +'</div><div class="ins">'+tins+'</div></div>';
+  // category mix
+  const top3=cats.slice(0,3).reduce((s,x)=>s+x.net,0);
+  h+='<div class="card"><h3>'+L('Category mix (% of net sales)','مزيج الفئات (% من صافي المبيعات)')+'</h3>'+bars(cats,net,(x,t)=>p1(dv(x.net,t)))
+   +'<div class="ins">'+(cats.length<2?L('One category in view.','فئة واحدة ضمن العرض.'):L(B(cats[0].k)+' leads with '+p0(dv(cats[0].net,net))+' of net sales; the top 3 categories make '+p0(dv(top3,net))+'.',B(nm(cats[0].k))+' تتصدر بنسبة '+p0(dv(cats[0].net,net))+' من صافي المبيعات؛ أعلى 3 فئات تشكّل '+p0(dv(top3,net))+'.'))+'</div></div></section>';
+  // region & city, segments, payments
+  const wk=cities[cities.length-1];
+  h+='<section class="grid r3"><div class="card"><h3>'+L('Region and city performance (% of net sales)','أداء المناطق والمدن (% من صافي المبيعات)')+'</h3><div class="two"><div><div class="cap">'+L('By region','حسب المنطقة')+'</div>'+bars(regions,net,(x,t)=>p0(dv(x.net,t)))+'</div><div><div class="cap">'+L('By city','حسب المدينة')+'</div>'+bars(cities,net,(x,t)=>p0(dv(x.net,t)))+'</div></div>'
+   +'<div class="ins">'+L(B(regions[0].k)+' region drives '+p0(dv(regions[0].net,net))+' of net sales. '+B(cities[0].k)+' is the top city ('+p0(dv(cities[0].net,net))+')'+(cities.length>1?' and '+B(wk.k)+' the weakest (SAR '+f0(wk.net)+').':'.'),
+      'منطقة '+B(nm(regions[0].k))+' تحقق '+p0(dv(regions[0].net,net))+' من صافي المبيعات. '+B(nm(cities[0].k))+' هي المدينة الأولى ('+p0(dv(cities[0].net,net))+')'+(cities.length>1?' و'+B(nm(wk.k))+' الأضعف ('+f0(wk.net)+' ريال).':'.'))+'</div></div>';
+  const loy=segs.find(x=>x.k==='Loyalty Member'),reg=segs.find(x=>x.k==='Regular');
+  const up=loy&&reg?dv(dv(loy.net,loy.n)-dv(reg.net,reg.n),dv(reg.net,reg.n)):null;
+  const sins=loy?L(B('Loyalty members')+' bring '+p0(dv(loy.net,net))+' of net sales'+(up!==null?'; their baskets are '+p0(Math.abs(up))+(up>=0?' larger':' smaller')+' than Regular baskets.':'.'),
+      B('أعضاء الولاء')+' يحققون '+p0(dv(loy.net,net))+' من صافي المبيعات'+(up!==null?'؛ وسلالهم '+(up>=0?'أكبر':'أصغر')+' بنسبة '+p0(Math.abs(up))+' من سلال العملاء الاعتياديين.':'.')):L('No loyalty members in the current view.','لا يوجد أعضاء ولاء ضمن العرض الحالي.');
+  h+='<div class="card"><h3>'+L('Customer segments','شرائح العملاء')+'</h3><div class="tscroll"><table class="t"><tr><th>'+L('Segment','الشريحة')+'</th><th class="n">'+L('% net sales','% صافي المبيعات')+'</th><th class="n">'+L('Avg invoice','متوسط الفاتورة')+'</th><th class="n">'+L('Discount','الخصم')+'</th></tr>'
+   +segs.map(x=>{const r=dv(x.disc,x.gross);return '<tr><td>'+nm(x.k)+'</td><td class="n">'+p0(dv(x.net,net))+'</td><td class="n">'+f1(dv(x.net,x.n))+'</td><td class="n '+(r>0.08?'bad':'')+'">'+p1(r)+'</td></tr>';}).join('')+'</table></div><div class="ins">'+sins+'</div></div>';
+  const dig=pays.filter(x=>x.k!=='Cash').reduce((s,x)=>s+x.net,0);
+  h+='<div class="card"><h3>'+L('Payment methods (% of net sales)','طرق الدفع (% من صافي المبيعات)')+'</h3>'+bars(pays,net,(x,t)=>p0(dv(x.net,t))+' <span class="sub">'+L('avg ','متوسط ')+f1(dv(x.net,x.n))+'</span>')
+   +'<div class="ins">'+L(B(pays[0].k)+' leads ('+p0(dv(pays[0].net,net))+'). Digital methods (Card, Mada, Apple Pay) make '+p0(dv(dig,net))+' of net sales; cash is '+p0(1-dv(dig,net))+'.',
+      B(nm(pays[0].k))+' في الصدارة ('+p0(dv(pays[0].net,net))+'). وسائل الدفع الرقمية (بطاقة، مدى، Apple Pay) تشكّل '+p0(dv(dig,net))+' من صافي المبيعات؛ والنقد '+p0(1-dv(dig,net))+'.')+'</div></div></section>';
+  // products, discount impact, actions
+  const t5=prods.slice(0,5),t5s=t5.reduce((s,x)=>s+x.net,0);
+  h+='<section class="grid r3"><div class="card"><h3>'+L('Top 5 products (net sales, SAR)','أعلى 5 منتجات (صافي المبيعات، ريال)')+'</h3>'+bars(t5,net,x=>f0(x.net))
+   +'<div class="ins">'+L('Top '+t5.length+' of '+prods.length+' products generate '+p0(dv(t5s,net))+' of net sales. #1 '+B(t5[0].k)+' earns SAR '+f0(t5[0].net)+'.','أعلى '+t5.length+' من '+prods.length+' منتجًا تولّد '+p0(dv(t5s,net))+' من صافي المبيعات. الأول '+B(t5[0].k)+' يحقق '+f0(t5[0].net)+' ريال.')+'</div></div>';
+  const bands=[[L('No discount','بدون خصم'),r=>r.pct===0],[L('Light (5–10%)','خفيف (5–10%)'),r=>r.pct>0&&r.pct<=0.1],[L('Heavy (15–20%)','عميق (15–20%)'),r=>r.pct>0.1]].map(b=>{const x=rs.filter(b[1]);return{k:b[0],n:x.length,net:sum(x,'net'),disc:sum(x,'disc')};});
+  const hv=bands[2];
+  h+='<div class="card"><h3>'+L('Discount impact (by discount depth)','أثر الخصومات (حسب عمق الخصم)')+'</h3><div class="tscroll"><table class="t"><tr><th>'+L('Band','الشريحة')+'</th><th class="n">'+L('% invoices','% الفواتير')+'</th><th class="n">'+L('% net sales','% صافي المبيعات')+'</th><th class="n">'+L('% disc. cost','% تكلفة الخصم')+'</th><th class="n">'+L('Avg inv.','متوسط الفاتورة')+'</th></tr>'
+   +bands.map((b,i)=>{const dsh=dv(b.disc,disc),ish=dv(b.n,n);return '<tr><td>'+b.k+'</td><td class="n">'+p0(ish)+'</td><td class="n">'+p0(dv(b.net,net))+'</td><td class="n '+(i===2&&dsh>ish?'bad':'')+'">'+(i===0||!disc?'–':p0(dsh))+'</td><td class="n">'+(b.n?f1(dv(b.net,b.n)):'–')+'</td></tr>';}).join('')+'</table></div>'
+   +'<div class="ins">'+(!disc?L('No discounting in the current view.','لا توجد خصومات ضمن العرض الحالي.'):L('Heavy discounts (15–20%) are '+B(p0(dv(hv.n,n)))+' of invoices but '+B(p0(dv(hv.disc,disc)))+' of discount cost.','الخصومات العميقة (15–20%) تمثل '+B(p0(dv(hv.n,n)))+' من الفواتير لكنها '+B(p0(dv(hv.disc,disc)))+' من تكلفة الخصم.'))+'</div></div>';
+  const acts=[
+   [L('Rebuild momentum.','استعادة الزخم.'),months.length<2?L('Only one month in view.','شهر واحد فقط ضمن العرض.'):L('Sales peaked in '+mo(pk.k)+'; the latest month is at '+p0(dv(la.net,pk.net))+' of the peak. Push '+cats[0].k+' and '+prods[0].k+'.','بلغت المبيعات ذروتها في '+mo(pk.k)+'؛ وآخر شهر عند '+p0(dv(la.net,pk.net))+' من الذروة. ركّز على '+nm(cats[0].k)+' و'+prods[0].k+'.')],
+   [L('Cap deep discounts.','ضبط الخصومات العميقة.'),!disc?L('No discounts in view.','لا توجد خصومات ضمن العرض.'):L('Offers of 15% or more drive '+p0(dv(hv.disc,disc))+' of discount cost on '+p0(dv(hv.n,n))+' of invoices.','العروض بنسبة 15% فأكثر تسبب '+p0(dv(hv.disc,disc))+' من تكلفة الخصم على '+p0(dv(hv.n,n))+' من الفواتير.')],
+   [L('Lift weak cities.','رفع أداء المدن الضعيفة.'),cities.length<2?L('One city in view.','مدينة واحدة ضمن العرض.'):L(wk.k+' is the weakest city at SAR '+f0(wk.net)+'; bundles and loyalty offers can grow basket size.',nm(wk.k)+' هي الأضعف بـ '+f0(wk.net)+' ريال؛ العروض المجمّعة وعروض الولاء يمكن أن ترفع حجم السلة.')],
+   [L('Grow loyalty.','تنمية برنامج الولاء.'),loy?L('Loyalty members bring '+p0(dv(loy.net,net))+' of net sales'+(up!==null&&up>0?' with baskets '+p0(up)+' larger than Regular.':'.'),'أعضاء الولاء يحققون '+p0(dv(loy.net,net))+' من صافي المبيعات'+(up!==null&&up>0?' بسلال أكبر بنسبة '+p0(up)+' من الاعتياديين.':'.')):L('No loyalty members in view.','لا يوجد أعضاء ولاء ضمن العرض.')]];
+  h+='<div class="card"><h3>'+L('Key takeaways and actions','أهم الاستنتاجات والإجراءات')+'</h3>'+acts.map((a,i)=>'<div class="act"><div class="num">'+(i+1)+'</div><div>'+B(a[0])+' '+a[1]+'</div></div>').join('')+'</div></section>';
+  out.innerHTML=h;
+}
+['region','city','cat','seg'].forEach(k=>document.getElementById('f_'+k).addEventListener('change',e=>{st[k]=e.target.value;if(k==='region')st.city='';render();}));
+document.getElementById('reset').addEventListener('click',()=>{st.region=st.city=st.cat=st.seg='';render();});
+DASH.onChange.push(render);
+
+applyShell();</script>
+</body>
+</html>

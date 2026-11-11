@@ -1,12 +1,12 @@
 (function(){
   var U='Salehmsa';
   var URLS=[
-    'https://github.com/Salehmsa/olist-delay-prediction-mlops',
+    'demos/olist-mlops/',
     'demos/n8n-ai-data-analyst/',
-    'https://github.com/Salehmsa/noortrade-agent-core',
+    'demos/noortrade-agent/',
     'https://salehmsa.github.io/IT-Sales-Marketing-Intelligence/',
     'https://salehmsa.github.io/MIS-Project1-Analytics/dashboard/',
-    'https://github.com/Salehmsa/Saudi-Supermarket-Sales-PowerBI',
+    'demos/saudi-supermarket-sales/',
     'https://salehmsa.github.io/Flight-Status-Data-Analysis/',
     'https://salehmsa.github.io/Customer-Trends-Data-Analysis/'
   ];
